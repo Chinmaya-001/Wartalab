@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.filled.ExitToApp
@@ -77,10 +78,7 @@ fun HomeScreen(
             TopAppBars(
                 innerPadding = innerPadding,
                 onLogoutClick = {
-                    authViewModel.logout()
-                    navController.navigate(Routes.login) {
-                        popUpTo(0) // clear the entire navigation backstack
-                    }
+                    navController.navigate(Routes.profile)
                 }
             )
         },
@@ -230,7 +228,7 @@ fun TopAppBars(
         
         IconButton(onClick = onLogoutClick) {
             Icon(
-                Icons.Filled.ExitToApp,
+                Icons.Filled.AccountCircle,
                 contentDescription = "Settings / Logout",
                 modifier = Modifier.size(28.dp),
                 tint = Color(0xFF6B6A78)

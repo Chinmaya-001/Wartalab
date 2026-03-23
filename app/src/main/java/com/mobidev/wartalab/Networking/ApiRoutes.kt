@@ -13,6 +13,10 @@ object ApiRoutes{
 
     val USER_BY_EMAIL = "${BaseUrl}/users/email"
 
+    val USER_BY_ID = "${BaseUrl}/users"
+
+    val UPDATE_USER = "${BaseUrl}/users/update"
+
     val USERS_BY_EMAIL = "${BaseUrl}/users/email-containing"
 
 

@@ -133,32 +133,71 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     }
 
 
-    private val _searchedUsers = MutableStateFlow<List<User>>(emptyList())
-    val searchedUsers = _searchedUsers.asStateFlow()
+    private val _searchedUsersById = MutableStateFlow<User?>(null)
+    val searchedUsers = _searchedUsersById.asStateFlow()
 
-    fun getUserByEmail(email: String) {
+    fun getUserById(id: Long) {
         viewModelScope.launch {
             try {
-
                 if (SessionManager.token == null) {
                     tokenManager.getToken()?.let {
                         SessionManager.token = it
                     }
                 }
 
-                val response = repository.getUserByEmail(email)
+                val response = repository.getUserById(id)
 
                 if (response.success && response.data != null) {
                    Log.d("AUTH_VIEW_MODEL", "Search Success: Found User ${response.data}")
-                    _searchedUsers.value = listOf(response.data)
+                    _searchedUsersById.value = response.data
                 } else {
                     Log.w("AUTH_VIEW_MODEL", "Search Result: No user found or success is false")
-                    _searchedUsers.value = emptyList()
+                    _searchedUsersById.value = null
                 }
             }
             catch (e : Exception){
                 android.util.Log.e("AUTH_VIEW_MODEL", "Search Error: ${e.message}", e)
-                _searchedUsers.value = emptyList()
+                _searchedUsersById.value = null
+            }
+        }
+    }
+
+    private var _updatedUser = MutableStateFlow<User?>(null)
+    val updatedUser = _updatedUser.asStateFlow()
+
+    fun updateUser(
+        id: Long,
+        name: String,
+        password: String,
+        onResult: (Boolean) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                if (SessionManager.token == null) {
+                    tokenManager.getToken()?.let {
+                        SessionManager.token = it
+                    }
+                }
+
+                val response = repository.updateUser(id,name,password)
+
+                if (!response.success && response.data == null){
+                    _updatedUser.value = null
+                    onResult(false)
+                    Log.d("AUTH_VIEW_MODEL", "Update Error: ${response.message}")
+                }else{
+                    _updatedUser.value = response.data
+                    onResult(true)
+                }
+            } catch (
+                e: Exception
+            ) {
+               Log.e(
+                    "AUTH_VIEW_MODEL",
+                    "Update Error: ${e.message}",
+                    e
+                )
+                _updatedUser.value = null
             }
         }
     }

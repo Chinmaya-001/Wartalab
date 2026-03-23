@@ -11,6 +11,8 @@ import com.mobidev.wartalab.ui.Home.HomeScreen
 import com.mobidev.wartalab.ui.chat.NewChatScreen
 import com.mobidev.wartalab.ui.chat.ChatScreen
 import com.mobidev.wartalab.data.viewModel.ChatViewModel
+import com.mobidev.wartalab.ui.Profile.ProfileScreen
+import com.mobidev.wartalab.ui.Profile.UpdateDetailsScreen
 
 @Composable
 fun AppNavigation(
@@ -62,6 +64,18 @@ fun AppNavigation(
                 authViewModel = authViewModel,
                 personId = userId,
                 targetUser = userEmail
+            )
+        }
+        composable(Routes.profile){
+            ProfileScreen(
+                navController = navController,
+                authViewModel = authViewModel
+            )
+        }
+        composable(Routes.editDetails){
+            UpdateDetailsScreen(
+                navController,
+                authViewModel
             )
         }
     }

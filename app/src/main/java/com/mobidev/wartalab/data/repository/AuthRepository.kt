@@ -2,6 +2,7 @@ package com.mobidev.wartalab.data.repository
 
 import com.mobidev.wartalab.Networking.AuthApi
 import com.mobidev.wartalab.data.remote.LoginRequest
+import com.mobidev.wartalab.data.remote.User
 
 
 class AuthRepository {
@@ -21,4 +22,7 @@ class AuthRepository {
 
     suspend fun getUsersByEmail(email: String) = api.getUsersByEmail(email)
 
+    suspend fun getUserById(id: Long) = api.getUserById(id)
+
+    suspend fun updateUser(id: Long, name: String, password: String) = api.updateUser(id, name, password)
 }

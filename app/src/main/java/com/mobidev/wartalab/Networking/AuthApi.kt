@@ -10,7 +10,9 @@ import com.mobidev.wartalab.data.remote.User
 import com.mobidev.wartalab.manager.TokenManager
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
+import io.ktor.client.request.patch
 import io.ktor.client.request.post
+import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
@@ -42,6 +44,12 @@ class AuthApi {
         return parseResponse(response)
     }
 
+    suspend fun getUserById(id: Long): ApiResponse<User>{
+        val response = client.get("${ApiRoutes.USER_BY_ID}/$id"){
+        }
+        Log.d("API", "Request: $response")
+        return parseResponse(response)
+    }
 
     suspend fun getUserByEmail(email: String): ApiResponse<User> {
         Log.d("API", "Searching user by email: $email")
@@ -59,7 +67,19 @@ class AuthApi {
         return parseResponse(response)
     }
 
-    // 🔥 GENERIC PARSER
+    suspend fun updateUser(
+        id: Long,
+        name: String,
+        password: String
+    ): ApiResponse<User> {
+        val userUpdate = User(id = id, name = name, password = password, email = "", fcmToken = "")
+        val response = client.patch(ApiRoutes.UPDATE_USER) {
+            contentType(ContentType.Application.Json)
+            setBody(userUpdate)
+        }
+        Log.d("API", "Response: $response")
+        return parseResponse(response)
+    }
     private suspend inline fun <reified T> parseResponse(response: HttpResponse): T {
         val bodyText = response.bodyAsText()
 
